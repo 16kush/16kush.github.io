@@ -2,86 +2,55 @@
 
 /*==================== SKILLS ====================*/
 .skills__container {
-    row-gap: 0;
-  }
-  
-  .skills__header {
-    display: flex;
-    align-items: center;
-    margin-bottom: var(--mb-2-5);
-    cursor: pointer;
-  }
-  
-  .skills__icon, .skills__arrow {
-    font-size: 2rem;
-    color: var(--first-color);
-  }
-  
-  .skills__icon {
-    margin-right: var(--mb-0-75);
-  }
-  
-  .skills__title {
-    font-size: var(--h3-font-size);
-    font-weight: var(--font-medium);
-  }
-  
-  .skills__subtitle {
-    font-size: var(--smaller-font-size);
-    color: var(--text-color-light);
-  }
-  
-  .skills__arrow {
-    margin-left: auto;
-    transition: transform 0.4s;
-  }
-  
-  .skills__list {
-    row-gap: 1.5rem;
-    padding-left: 2.7rem;
-  }
-  
-  .skills__titles {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--mb-0-5);
-  }
-  
-  .skills__name {
-    font-size: var(--normal-font-size);
-    font-weight: var(--font-medium);
-  }
-  
-  .skills__bar, .skills__percentage {
-    height: 5px;
-    border-radius: 0.25rem;
-  }
-  
-  .skills__bar {
-    background-color: var(--first-color-lighter);
-  }
-  
-  .skills__percentage {
-    display: block;
-    background-color: var(--first-color);
-    height: 100%;
-    width: var(--percentage, 0%);
-    border-radius: 0.25rem;
-  }
-  
-  .skills__close .skills__list {
-    height: 0;
-    overflow: hidden;
-    margin-bottom: 0;
-  }
-  
-  .skills__open .skills__list {
-    height: max-content;
-    margin-bottom: var(--mb-2-5);
-  }
-  
-  .skills__open .skills__arrow {
-    transform: rotate(-180deg);
-  }
-  
+  gap: 1.25rem;
+}
+
+.skills__group {
+  background-color: var(--container-color);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.skills__group--lead {
+  grid-column: 1 / -1;
+}
+
+.skills__header {
+  display: flex;
+  align-items: center;
+  gap: var(--mb-0-75);
+  margin-bottom: var(--mb-1);
+}
+
+.skills__icon {
+  font-size: 1.75rem;
+  color: var(--first-color);
+}
+
+.skills__title {
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-semi-bold);
+}
+
+.skills__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skills__chip {
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--title-color);
+  background-color: hsla(var(--hue-color), 69%, 61%, 0.14);
+  padding: 0.35rem 0.8rem;
+  border-radius: 2rem;
+}
+
+.skills__group--lead .skills__chip {
+  background-color: var(--first-color-alt);
+  color: #fff;
+}

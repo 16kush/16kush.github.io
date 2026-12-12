@@ -2,6 +2,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	const portfolioData = [
 		{
+			title: "Agentic Workbench",
+			description: "Multi-agent bug hunting, blind-review council with citation verification, unified permission compiler across 3 CLIs, AppArmor sandboxing, context-budget hooks, and ast-grep rules.",
+			link: "https://github.com/16kush/agentic-workbench",
+			imageSrc: "./assets/img/AgenticWorkbench.png",
+		},
+		{
+			title: "Agent Session Manager",
+			description: "Local console to search, observe and manage Claude, Gemini and agy sessions, Git/worktrees, ports, and token usage. FastAPI, 70+ tests, Playwright-tested.",
+			link: "https://github.com/16kush/agent-session-manager",
+			imageSrc: "./assets/img/AgentSessionManager.png",
+		},
+		{
 			title: "Nindra: App",
 			description: "Driver Drowsiness detection using CV and DeepLearning.",
 			link: "https://github.com/16kush/Driver-Drowsiness-Detection/",

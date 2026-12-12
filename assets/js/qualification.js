@@ -1,212 +1,86 @@
-/** @format */
-
+// Journey: one strip of chapters, oldest to newest, the current one highlighted.
 document.addEventListener("DOMContentLoaded", function () {
-	const sections = [
+	const chapters = [
 		{
-			id: "education",
-			name: "Academic",
-			icon: "graduation-cap",
-			active: false,
-		},
-		{ id: "work", name: "Professional", icon: "briefcase-alt", active: true },
-		{ id: "course", name: "Courses", icon: "book-alt", active: false },
-		// Add more sections as needed
-	];
-
-	const qualifications = [
-		{
-			title: "BE, Info. & Comm. Technology",
-			subtitle: "Adani University, India",
-			date: "2020 - 2024",
-			type: "education",
-			href: "https://www.adaniuni.ac.in/",
+			year: "2020 – 2024",
+			title: "B.E. in Information & Communication Technology",
+			place: "Adani University, Ahmedabad",
+			text: "CGPA 8.95. Algorithms, data structures, C/C++ and Java.",
+			stack: ["C/C++", "Java", "Python"],
+			links: [{ label: "University", href: "https://www.adaniuni.ac.in/" }],
 		},
 		{
-			title: "Class XII",
-			subtitle: "St. Xaveirs Loyola Hall, Ahmedabad",
-			date: "2020",
-			type: "education",
-			href: "https://www.loyolahallahd.com/",
+			year: "2022",
+			title: "Web and ML foundations",
+			place: "Projects, internships & certificates",
+			text: "Built Avinya, a peer-to-peer learning platform. Virtual internships with Cognizant (AI), Goldman Sachs and Accenture. Certificates in AI Engineering (IBM) and Machine Learning (Stanford & DeepLearning.AI).",
+			stack: ["MERN", "Redis", "Stripe API", "scikit-learn"],
+			links: [
+				{ label: "Avinya", href: "https://github.com/16kush/Avinya" },
+				{ label: "IBM AI Engineering", href: "https://www.coursera.org/verify/professional-cert/3B3WF3BY7APK" },
+				{ label: "Machine Learning", href: "https://www.coursera.org/verify/specialization/TVGKS8SHVKT5" },
+			],
 		},
 		{
-			title: "Class X",
-			subtitle: "St. Kabir School, Ahmedabad",
-			date: "2018",
-			type: "education",
-			href: "https://stkabir.com/",
+			year: "2023",
+			title: "Applied ML projects",
+			place: "NLP and computer vision",
+			text: "Aushadhi Buddy, a medical chatbot; driver drowsiness detection with OpenCV; brain tumour detection with a ResNet-based CNN.",
+			stack: ["PyTorch", "TensorFlow", "OpenCV", "Flask"],
+			links: [
+				{ label: "Aushadhi Buddy", href: "https://github.com/16kush/Aushadhi-Buddy" },
+				{ label: "Drowsiness Detection", href: "https://github.com/16kush/Driver-Drowsiness-Detection" },
+				{ label: "Chittis", href: "https://github.com/16kush/Chittis-Brain-Tumor-Detection" },
+			],
 		},
 		{
-			title: "Student Co-Ordinator",
-			subtitle: "Career Development Cell, Adani University.",
-			date: "Nov 2022 - Present",
-			type: "work",
-			href: "https://www.adaniuni.ac.in/",
+			year: "2024 – now",
+			title: "Software Engineer, Odoo",
+			place: "Gandhinagar, India",
+			text: "Delivered for 15+ partners in 5+ countries: Odoo 14→17 migration (300+ users), PostgreSQL query tuning (up to 85% lower load), ICICI Payment API v2 (IMPS/NEFT/RTGS), 20+ OWL customisations, and linear-programming stock optimisation (70% storage cost cut).",
+			stack: ["Python", "Odoo", "PostgreSQL", "OWL", "Payment APIs"],
+			links: [],
 		},
 		{
-			title: "AI Virtual Internship",
-			subtitle: "Cognizant",
-			date: "Sep 2022",
-			type: "work",
-			href: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Cognizant/5N2ygyhzMWjKQmgCK_Cognizant_LdjZ2sQCaGHHJJQ2H_1663598596966_completion_certificate.pdf",
-		},
-		{
-			title: "Fintech Eng Virtual Internship",
-			subtitle: "Goldmann Sachs",
-			date: "Sep 2022",
-			type: "work",
-			href: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Goldman%20Sachs/NPdeQ43o8P9HJmJzg_Goldman%20Sachs_LdjZ2sQCaGHHJJQ2H_1663596197741_completion_certificate.pdf",
-		},
-		{
-			title: "Data Analytics and Visual. Virtual Internship",
-			subtitle: "Accenture",
-			date: "Sep 2022",
-			type: "work",
-			href: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/hzmoNKtzvAzXsEqx8_Accenture%20North%20America_LdjZ2sQCaGHHJJQ2H_1663597493568_completion_certificate.pdf",
-		},
-		{
-			title: "Certificate: AI Engineering",
-			subtitle: "Issued by: IBM ",
-			date: "Dec 2022",
-			type: "course",
-			href: "https://www.coursera.org/verify/professional-cert/3B3WF3BY7APK",
-		},
-		{
-			title: "Certificate: AI for Bussiness",
-			subtitle: "Issued by: Penn University ",
-			date: "Dec 2022",
-			type: "course",
-			href: "https://www.coursera.org/verify/specialization/5YCHUQEV57WK",
-		},
-		{
-			title: "Certificate: Machine Learning",
-			subtitle: "Issued by: Stanford & DeeplearningAI ",
-			date: "Oct 2022",
-			type: "course",
-			href: "https://www.coursera.org/verify/specialization/TVGKS8SHVKT5",
-		},
-		{
-			title: "Certificate: Digital Strategy",
-			subtitle: "Issued by: IBM & UVA Darden ",
-			date: "Oct 2022",
-			type: "course",
-			href: "https://www.coursera.org/verify/specialization/QHC6MAJN4VBV",
+			year: "2025 – now",
+			title: "Agentic engineering",
+			place: "AI-assisted development workbench",
+			text: "7 tiered subagents, 17+ progressive-disclosure skills with trigger/contract evals, blind-review council with citation verification, unified permission compiler across 3 CLIs, AppArmor sandbox, context-budget hooks, ast-grep rules, and a FastAPI session manager.",
+			stack: ["Claude Code", "Multi-agent", "Guardrails", "Evals", "FastAPI"],
+			links: [{ label: "agentic-workbench", href: "https://github.com/16kush/agentic-workbench" }],
+			now: true,
 		},
 	];
 
-	const buttonsContainer = document.querySelector(".qualification__tabs");
-	const contentsContainer = document.querySelector(".qualification__sections");
-	const tabs = document.querySelectorAll("[data-target]"),
-		tabContents = document.querySelectorAll("[data-content]");
+	const strip = document.getElementById("journeyStrip");
+	strip.innerHTML = chapters
+		.map(
+			(c) => `
+            <li class="journey__card${c.now ? " journey__card--now" : ""}">
+                <span class="journey__year"><i class="uil uil-calendar-alt"></i> ${c.year}</span>
+                <h3 class="journey__title">${c.title}</h3>
+                <p class="journey__place">${c.place}</p>
+                <p class="journey__text">${c.text}</p>
+                <ul class="journey__stack">${c.stack.map((s) => `<li>${s}</li>`).join("")}</ul>
+                ${c.links.length ? `<p class="journey__links">${c.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}</p>` : ""}
+            </li>`
+		)
+		.join("");
 
-	sections.forEach((section) => {
-		const button = document.createElement("div");
-		button.classList.add("qualification__button", "button--flex");
-		if (section.active) {
-			button.classList.add("qualification__active");
-		}
-		button.setAttribute("data-target", `#${section.id}`);
-		button.innerHTML = `<i class="uil uil-${section.icon} qualification__icon"></i>${section.name}`;
-		buttonsContainer.appendChild(button);
-
-		const content = document.createElement("div");
-		content.classList.add("qualification__content");
-		if (section.active) {
-			content.classList.add("qualification__active");
-		}
-		content.setAttribute("data-content", "");
-		content.setAttribute("id", section.id);
-		contentsContainer.appendChild(content);
-
-		button.addEventListener("click", () => {
-			sections.forEach((sec) => {
-				sec.active = false;
-			});
-			section.active = true;
-
-			updateSections();
-		});
-	});
-
-	function updateSections() {
-		sections.forEach((section) => {
-			const button = document.querySelector(`[data-target="#${section.id}"]`);
-			const content = document.querySelector(`#${section.id}`);
-
-			if (section.active) {
-				button.classList.add("qualification__active");
-				content.classList.add("qualification__active");
-			} else {
-				button.classList.remove("qualification__active");
-				content.classList.remove("qualification__active");
-			}
-		});
-	}
-
-	qualifications.forEach((qualification) => {
-		qualification.href = qualification.href || "#experience";
-		generateQualificationContent(qualifications, `#${qualification.type}`);
-	});
-
-	function generateQualificationContent(qualifications, tabId) {
-		const tabContent = document.querySelector(tabId);
-		const filteredQualifications = qualifications.filter(
-			(qualification) => qualification.type === tabId.slice(1)
-		);
-
-		tabContent.innerHTML = qualifications
-			.filter((qualification) => qualification.type === tabId.slice(1))
-			.map(
-				(qualification, index) => `
-				<div class="qualification__data">
-					<div>
-						<span class="qualification__rounder"></span>
-						</div>
-						${
-							index !== filteredQualifications.length - 1
-								? `<span class="qualification__line"></span>`
-								: ""
-						}
-					<div class="qualification__content ${index % 2 === 1 ? "right" : "left"}">
-						<a href="${qualification.href}">
-							<h3 class="qualification__title">${qualification.title}</h3>
-							<p class="qualification__subtitle">${qualification.subtitle}</p>
-							<div class="qualification__calendar">
-								<i class="uil uil-calendar-alt"></i>
-								<span>${qualification.date}</span>
-							</div>
-						</a>
-					</div>
-				</div>
-			`
-			)
-			.join("");
-	}
-
-	// Set the default tab as active
-	tabs[1].classList.add("qualification__active");
-	tabContents[1].classList.add("qualification__active");
-
-	// Add click event listener to each tab
-	tabs.forEach((tab) => {
-		tab.addEventListener("click", () => {
-			// Get the target tab content based on the data-target attribute
-			const target = document.querySelector(tab.dataset.target);
-
-			// Remove active class from all tab contents
-			tabContents.forEach((tabContent) => {
-				tabContent.classList.remove("qualification__active");
-			});
-
-			// Add active class to the clicked tab content
-			target.classList.add("qualification__active");
-
-			// Remove active class from all tabs
-			tabs.forEach((tab) => {
-				tab.classList.remove("qualification__active");
-			});
-
-			// Add active class to the clicked tab
-			tab.classList.add("qualification__active");
-		});
+	// Open on the current chapter; buttons and arrow keys move one card at a time.
+	const cards = [...strip.children];
+	strip.scrollLeft = strip.scrollWidth;
+	const step = (dir) => {
+		const left = strip.scrollLeft;
+		const target = dir > 0
+			? cards.find((c) => c.offsetLeft - strip.offsetLeft > left + 5)
+			: [...cards].reverse().find((c) => c.offsetLeft - strip.offsetLeft < left - 5);
+		if (target) strip.scrollTo({ left: target.offsetLeft - strip.offsetLeft, behavior: "smooth" });
+	};
+	document.getElementById("journeyPrev").addEventListener("click", () => step(-1));
+	document.getElementById("journeyNext").addEventListener("click", () => step(1));
+	strip.addEventListener("keydown", (e) => {
+		if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+		if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
 	});
 });

@@ -1,150 +1,98 @@
+// Skills as grouped chips: what I use, without self-rated percentages.
+// The first group is highlighted: it is what I work on most today.
 const skillsData = [
-    {
-        title: "Programming",
-        experience: "3+ Years XP",
-        icon: "uil-brackets-curly",
-        skills: [
-            { name: "Python", percentage: 95 },
-            { name: "SQL", percentage: 95 },
-            { name: "C & C++", percentage: 90 },
-            { name: "Java", percentage: 90 },
-            { name: "Bash", percentage: 80 },
-        ],
-    },
-    {
-        title: "Web Development",
-        experience: "3+ Years XP",
-        icon: "uil-globe",
-        skills: [
-            { name: "Python - Django, Flask, Fast API", percentage: 95 },
-            { name: "HTML", percentage: 90 },
-            { name: "CSS", percentage: 85 },
-            { name: "React JS", percentage: 85 },
-            { name: "Node JS, Express JS", percentage: 80 },
-            { name: "JavaScript", percentage: 75 },
-            { name: "PHP", percentage: 70 },
-        ],
-    },
 	{
-        title: "Machine Learning",
-		experience: "2+ Years XP",
+		title: "Agentic AI & context engineering",
+		icon: "uil-robot",
+		lead: true,
+		skills: [
+			"Multi-agent workflows",
+			"Claude Code",
+			"Gemini CLI",
+			"Tiered subagents & depth-1 delegation",
+			"Progressive-disclosure skills",
+			"Unified permission policy & hooks",
+			"AppArmor sandboxing",
+			"LLM trigger & contract evals",
+			"3-level secret/PII redaction",
+			"Context-budget & auto-commit lifecycle",
+			"Cross-model verification",
+			"Session observability",
+		],
+	},
+	{
+		title: "Backend & databases",
+		icon: "uil-server",
+		skills: [
+			"Python",
+			"Java",
+			"Odoo ORM",
+			"PostgreSQL & query tuning",
+			"MongoDB",
+			"Redis",
+			"SQL reporting",
+			"FastAPI",
+			"Pydantic",
+			"Payment APIs (IMPS/NEFT/RTGS)",
+			"REST & SOAP APIs",
+		],
+	},
+	{
+		title: "Frontend",
+		icon: "uil-browser",
+		skills: ["JavaScript", "OWL", "React", "HTML & CSS"],
+	},
+	{
+		title: "Cloud, testing & tooling",
+		icon: "uil-check-circle",
+		skills: [
+			"Pytest",
+			"Playwright",
+			"GitHub Actions",
+			"Docker",
+			"AWS (EC2, Lambda)",
+			"Kubernetes",
+			"Jenkins",
+			"Power BI",
+			"ast-grep",
+			"Git",
+			"Linux",
+		],
+	},
+	{
+		title: "Data, optimization & ML",
 		icon: "uil-brain",
 		skills: [
-            { name: "Frameworks & Libraries", percentage: 95 },
-			// { name: "Computer Vision", percentage: 90 },
-            { name: "Recurrent Neural Networks", percentage: 90 },
-            { name: "Convolutional Neural Networks", percentage: 90 },
-            // { name: "Natural Language Processing", percentage: 85 },
-            { name: "Artificial Neural Networks", percentage: 85 },
-            { name: "GANs", percentage: 85 },
-            // { name: "TensorFlow & PyTorch", percentage: 85 },
-            { name: "Model Deployment", percentage: 85 },
-            { name: "Ensemble Methods", percentage: 80 },
-		],
-	},
-	{
-        title: "Data Scientist",
-        experience: "2+ Years XP",
-        icon: "uil-data-sharing",
-        skills: [
-            { name: "Data Visualization", percentage: 95 },
-            { name: "Data Cleaning & Preprocessing", percentage: 90 },
-            { name: "Predictive Modeling", percentage: 85 },
-            { name: "Probability & Statistics", percentage: 85 },
-            { name: "Time Series Analysis", percentage: 80 },
-            // { name: "A/B Testing", percentage: 70 },
-		],
-	},
-	{
-        title: "Cloud Technology",
-		experience: "1+ Years XP",
-		icon: "uil-cloud-computing",
-		skills: [
-            { name: "Git", percentage: 90 },
-            // { name: "Linux", percentage: 90 },
-            { name: "Amazon Web Services", percentage: 85 },
-            { name: "IBM Watson Studio", percentage : 85 },
-            // { name: "Firebase", percentage: 80 },
-            // { name: "Google Cloud Platform", percentage: 75 },
-            // { name: "DevOps", percentage: 75 },
-            { name: "Docker", percentage: 75 },
-            { name: "Kubernetes", percentage: 70 },
-            { name: "Jenkins", percentage: 70 },
-		],
-	},
-	{
-        title: "Co Curricular",
-		experience: "10+ Years XP",
-		icon: "uil-analysis",
-		skills: [
-            { name: "Empathy", percentage: 95 },
-            { name: "Public Speaking", percentage: 95 },
-			// { name: "Time Management", percentage: 90 },
-			{ name: "Communication", percentage: 90 },
-            { name: "Negotiation", percentage: 88 },
-            // { name: "Influencing", percentage: 85 },
-            { name: "Networking", percentage: 85 },
-			{ name: "Leadership", percentage: 80 },
-            { name: "Storytelling", percentage: 80 },
+			"NumPy",
+			"Pandas",
+			"PyTorch",
+			"TensorFlow",
+			"scikit-learn",
+			"XGBoost",
+			"OpenCV",
+			"NLP",
+			"Linear programming",
+			"Apache Spark",
 		],
 	},
 ];
 
-// Function to dynamically generate skills sections
 function generateSkillsSections() {
 	const skillsContainer = document.getElementById("skillsContainer");
-
-	skillsData.forEach((section) => {
-		const sectionElement = document.createElement("div");
-		sectionElement.classList.add("skills__content", "skills__close");
-
-		sectionElement.innerHTML = `
-            <div class="skills__header">
-                <i class="uil ${section.icon} skills__icon"></i>
-                <div>
-                    <h1 class="skills__title">${section.title}</h1>
-                    <span class="skills__subtitle">${section.experience}</span>
+	skillsContainer.innerHTML = skillsData
+		.map(
+			(group) => `
+            <div class="skills__group${group.lead ? " skills__group--lead" : ""}">
+                <div class="skills__header">
+                    <i class="uil ${group.icon} skills__icon"></i>
+                    <h3 class="skills__title">${group.title}</h3>
                 </div>
-                <i class="uil uil-angle-down skills__arrow"></i>
-            </div>
-            <div class="skills__list grid">
-                ${section.skills.map((skill) => 
-                    `<div class="skills__data">
-                        <div class="skills__titles">
-                            <h3 class="skills__name">${skill.name}</h3>
-                            <span class="skills__number">${skill.percentage}%</span>
-                        </div>
-                        <div class="skills__bar">
-                        <span class="skills__percentage skills__${skill.name.replace(/\s+/g, "-").toLowerCase()}" style="width: ${skill.percentage}%"></span>
-                        </div>
-                    </div>`).join("")}
-            </div>`;
-
-		skillsContainer.appendChild(sectionElement);
-	});
+                <ul class="skills__chips">
+                    ${group.skills.map((skill) => `<li class="skills__chip">${skill}</li>`).join("")}
+                </ul>
+            </div>`
+		)
+		.join("");
 }
 
-// Function to toggle skills sections
-function toggleSkills() {
-	const skillsContent = document.getElementsByClassName("skills__content");
-	let itemClass = this.parentNode.className;
-
-	for (let i = 0; i < skillsContent.length; i++) {
-		skillsContent[i].className = "skills__content skills__close";
-	}
-	if (itemClass === "skills__content skills__close") {
-		this.parentNode.className = "skills__content skills__open";
-	}
-}
-
-// Add event listeners to skills headers
-function addEventListenersToHeaders() {
-	const skillsHeader = document.querySelectorAll(".skills__header");
-	skillsHeader.forEach((el) => {
-		el.addEventListener("click", toggleSkills);
-	});
-}
-
-// Generate skills sections and add event listeners
 generateSkillsSections();
-addEventListenersToHeaders();
