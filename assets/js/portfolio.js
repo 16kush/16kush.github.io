@@ -14,6 +14,18 @@ document.addEventListener("DOMContentLoaded", function () {
 			imageSrc: "./assets/img/AgentSessionManager.png",
 		},
 		{
+			title: "Odoo Skills",
+			description: "Six open agent skills for Odoo developers: bug analysis against git history, dead-code scanners, senior design review, Owl 3 migration specs, and a services-apps expert.",
+			link: "https://github.com/kush-odoo/odoo-skills",
+			imageSrc: "./assets/img/OdooSkills.png",
+		},
+		{
+			title: "Odoo Test Guideline",
+			description: "When to add, extend or skip an Odoo test and at which level. Built from ~63,000 tests and tours; 21/21 checks on real cases with the skills vs 16/21 without.",
+			link: "https://github.com/kush-odoo/odoo-test-guideline",
+			imageSrc: "./assets/img/OdooTestGuideline.png",
+		},
+		{
 			title: "Nindra: App",
 			description: "Driver Drowsiness detection using CV and DeepLearning.",
 			link: "https://github.com/16kush/Driver-Drowsiness-Detection/",
