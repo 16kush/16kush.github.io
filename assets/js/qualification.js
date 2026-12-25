@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			year: "2025 – now",
 			title: "Agentic engineering",
 			place: "AI-assisted development workbench",
-			text: "Open-source Odoo agent skills with evals (21/21 checks on real cases, 16/21 without). Behind them: 7 tiered subagents, a hunt → verify → archive bug pipeline, one permission policy for 3 CLIs, sandboxing, and a FastAPI session manager.",
+			text: "Open-source Odoo agent skills with evals (21/21 checks on real cases, 16/21 without). Behind them: a hunt → verify → archive bug pipeline on 7 tiered subagents, browser QA from plain-language flow files, one permission policy and command guard for 3 CLIs, sandboxing, and a FastAPI session manager.",
 			stack: ["Claude Code", "Multi-agent", "Guardrails", "Evals", "FastAPI"],
 			links: [
 				{ label: "odoo-skills", href: "https://github.com/kush-odoo/odoo-skills" },
@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p class="journey__place">${c.place}</p>
                 <p class="journey__text">${c.text}</p>
                 <ul class="journey__stack">${c.stack.map((s) => `<li>${s}</li>`).join("")}</ul>
-                ${c.links.length ? `<p class="journey__links">${c.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}</p>` : ""}
+                ${c.links.length ? `<p class="journey__links">${c.links.map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</p>` : ""}
             </li>`
 		)
 		.join("");
