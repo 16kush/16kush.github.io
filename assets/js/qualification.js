@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p class="journey__place">${c.place}</p>
                 <p class="journey__text">${c.text}</p>
                 <ul class="journey__stack">${c.stack.map((s) => `<li>${s}</li>`).join("")}</ul>
-                ${c.links.length ? `<p class="journey__links">${c.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}</p>` : ""}
+                ${c.links.length ? `<p class="journey__links">${c.links.map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</p>` : ""}
             </li>`
 		)
 		.join("");
