@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{
 			title: "Agent Session Manager",
-			description: "A local console to search, observe and manage Claude Code, Gemini CLI and agy sessions, Git worktrees, ports and token usage. Built with FastAPI, covered by 70+ tests and Playwright checks.",
+			description: "A local console to search, observe and manage Claude Code, Gemini CLI and agy sessions, Git worktrees, ports and token usage. Built with FastAPI, covered by 85+ pytest tests and JS Hoot checks.",
 			link: "https://github.com/16kush/agent-session-manager",
 			imageSrc: "./assets/img/AgentSessionManager.png",
 		},
