@@ -2,6 +2,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	const portfolioData = [
 		{
+			title: "idemcheck",
+			description: "A Java 21 test library that proves a payment API books exactly once. It fires duplicate requests at the same time, crashes the service before or after the database commit, the Kafka ack or the HTTP response, then counts side effects. Catches 5 real idempotency bugs against Postgres and Kafka in Testcontainers, with seeded, replayable failures.",
+			link: "https://github.com/16kush/idemcheck",
+			imageSrc: "./assets/img/Idemcheck.png",
+		},
+		{
+			title: "recon-core",
+			description: "Streaming two-stream reconciliation in pure Java 21: bounded event-time windows, exact, tolerance and 1:N split matching, and a per-currency conservation invariant, so arrival order can never change the result. Streams 1M entries in a 256 MB heap at ~1.5M entries/s (JMH), with Postgres checkpoints and OpenTelemetry metrics.",
+			link: "https://github.com/16kush/recon-core",
+			imageSrc: "./assets/img/ReconCore.png",
+		},
+		{
+			title: "iso20022-kit",
+			description: "Validates and semantically diffs ISO 20022 payment messages (pacs.008, pacs.009, pain.001): an XXE-hardened parser, 15 public invariant rules, PII redaction, AssertJ assertions and a CLI with SARIF output for CI. No Docker needed; 72 tests.",
+			link: "https://github.com/16kush/iso20022-kit",
+			imageSrc: "./assets/img/Iso20022Kit.png",
+		},
+		{
 			title: "Agentic Workbench",
 			description: "The architecture behind my daily agent setup: a multi-agent bug-hunting pipeline, a blind-review council of models with citation checks, one permission policy compiled for 3 CLIs, AppArmor sandboxing, context-budget hooks and ast-grep rules.",
 			link: "https://github.com/16kush/agentic-workbench",
@@ -9,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		},
 		{
 			title: "Agent Session Manager",
-			description: "A local console to search, observe and manage Claude Code, Gemini CLI and agy sessions, Git worktrees, ports and token usage. Built with FastAPI, covered by 70+ tests and Playwright checks.",
+			description: "A local console to search, observe and manage Claude Code, Gemini CLI and agy sessions, Git worktrees, ports and token usage. Built with FastAPI, covered by 85+ pytest tests and JS Hoot checks.",
 			link: "https://github.com/16kush/agent-session-manager",
 			imageSrc: "./assets/img/AgentSessionManager.png",
 		},
