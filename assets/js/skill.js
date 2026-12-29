@@ -34,6 +34,7 @@ const skillsData = [
 			"Idempotency & transactional outbox",
 			"Fault injection & seeded replay",
 			"Streaming reconciliation",
+			"Kafka DLQ replay safety",
 			"ISO 20022 (pacs, pain)",
 			"JMH benchmarking",
 			"OpenTelemetry & Micrometer",
