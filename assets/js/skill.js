@@ -23,11 +23,27 @@ const skillsData = [
 		],
 	},
 	{
+		title: "Java & payments engineering",
+		icon: "uil-exchange",
+		skills: [
+			"Java 21",
+			"Spring Boot",
+			"Kafka",
+			"PostgreSQL & Flyway",
+			"JUnit 5, AssertJ & Testcontainers",
+			"Idempotency & transactional outbox",
+			"Fault injection & seeded replay",
+			"Streaming reconciliation",
+			"ISO 20022 (pacs, pain)",
+			"JMH benchmarking",
+			"OpenTelemetry & Micrometer",
+		],
+	},
+	{
 		title: "Backend & databases",
 		icon: "uil-server",
 		skills: [
 			"Python",
-			"Java",
 			"Odoo ORM",
 			"PostgreSQL & query tuning",
 			"MongoDB",

@@ -54,6 +54,19 @@ document.addEventListener("DOMContentLoaded", function () {
 			],
 			now: true,
 		},
+		{
+			year: "2026",
+			title: "Payments engineering in Java",
+			place: "Open-source Java 21 libraries",
+			text: "Tooling for the hard parts of moving money: a test library that proves an API books exactly once under duplicates and crashes (5 real bugs caught against Postgres and Kafka), a streaming reconciliation engine that holds 1M entries in a 256 MB heap, and an ISO 20022 validator with 15 invariant rules and SARIF output.",
+			stack: ["Java 21", "Spring Boot", "Kafka", "Testcontainers", "JMH"],
+			links: [
+				{ label: "idemcheck", href: "https://github.com/16kush/idemcheck" },
+				{ label: "recon-core", href: "https://github.com/16kush/recon-core" },
+				{ label: "iso20022-kit", href: "https://github.com/16kush/iso20022-kit" },
+			],
+			now: true,
+		},
 	];
 
 	const strip = document.getElementById("journeyStrip");
