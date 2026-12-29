@@ -20,6 +20,12 @@ document.addEventListener("DOMContentLoaded", function () {
 			imageSrc: "./assets/img/Iso20022Kit.png",
 		},
 		{
+			title: "dlq-gate",
+			description: "A pre-flight safety gate for Kafka dead-letter replays, as a Java 21 CLI and library. A read-only plan checks payloads against the target JSON Schema and breaks retry loops from Spring Kafka's DLT headers; the replay is locked to the reviewed plan's hash, rate-capped, stopped if a canary batch bounces back, and tracked in a Postgres ledger. Tested end to end on KRaft Kafka and Postgres in Testcontainers.",
+			link: "https://github.com/16kush/dlq-gate",
+			imageSrc: "./assets/img/DlqGate.png",
+		},
+		{
 			title: "Agentic Workbench",
 			description: "The architecture behind my daily agent setup: a multi-agent bug-hunting pipeline, a blind-review council of models with citation checks, one permission policy compiled for 3 CLIs, AppArmor sandboxing, context-budget hooks and ast-grep rules.",
 			link: "https://github.com/16kush/agentic-workbench",
