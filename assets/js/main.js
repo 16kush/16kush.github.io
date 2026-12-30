@@ -1,38 +1,5 @@
 /*Main*/
 
-const menuItems = [
-    { label: "Home", icon: "uil-estate", sectionId: "home" },
-    { label: "About", icon: "uil-user", sectionId: "about" },
-    { label: "Skills", icon: "uil-chart-pie-alt", sectionId: "skills" },
-    { label: "Experience", icon: "uil-briefcase-alt", sectionId: "experience" },
-    { label: "Portfolio", icon: "uil-scenery", sectionId: "portfolio" },
-    { label: "Contact", icon: "uil-message", sectionId: "contact" }
-];
-
-const navList = document.getElementById("nav-list");
-
-menuItems.forEach(item => {
-    const listItem = document.createElement("li");
-    listItem.classList.add("nav__item");
-
-    const link = document.createElement("a");
-    link.href = `#${item.sectionId}`;
-    link.classList.add("nav__link");
-
-    const icon = document.createElement("i");
-    icon.classList.add("uil", item.icon, "nav__icon");
-
-    const labelText = document.createTextNode(item.label);
-    link.appendChild(icon);
-    link.appendChild(labelText);
-
-    listItem.appendChild(link);
-    navList.appendChild(listItem);
-});
-
-
-
-
 const navMenu = document.getElementById("nav-menu"),
 	navToggle = document.getElementById("nav-toggle"),
 	navClose = document.getElementById("nav-close");
